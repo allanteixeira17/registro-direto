@@ -1,0 +1,4 @@
+# Não publicar documentos internos nem arquivos de apoio
+specs/
+*.ps1
+.vercelignore
