@@ -195,3 +195,26 @@
     });
   }));
 })();
+
+/* Brilho que acompanha o mouse nas seções escuras (cores da marca) */
+(function(){
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var calm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!fine||calm)return;
+  document.querySelectorAll('.section-dark').forEach(function(sec){
+    var tx=50,ty=50,x=50,y=50,raf=null;
+    function loop(){
+      x+=(tx-x)*.12;y+=(ty-y)*.12;
+      sec.style.setProperty('--mx',x.toFixed(2)+'%');
+      sec.style.setProperty('--my',y.toFixed(2)+'%');
+      raf=(Math.abs(tx-x)>.05||Math.abs(ty-y)>.05)?requestAnimationFrame(loop):null;
+    }
+    sec.addEventListener('pointermove',function(e){
+      var r=sec.getBoundingClientRect();
+      tx=(e.clientX-r.left)/r.width*100;ty=(e.clientY-r.top)/r.height*100;
+      sec.classList.add('has-pointer');
+      if(!raf)raf=requestAnimationFrame(loop);
+    });
+    sec.addEventListener('pointerleave',function(){sec.classList.remove('has-pointer')});
+  });
+})();

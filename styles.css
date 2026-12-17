@@ -2183,3 +2183,15 @@ color:#fff
     radial-gradient(ellipse 90% 45% at 70% 70%,var(--glow) 0%,transparent 75%),
     radial-gradient(ellipse 90% 30% at 40% 108%,var(--glow-soft) 0%,transparent 70%)}
 }
+
+/* ===== Efeito de mouse no fundo (verde e azul da marca) ===== */
+.section-dark{position:relative;isolation:isolate}
+.section-dark::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  opacity:0;transition:opacity .5s ease;
+  background:
+    radial-gradient(circle 340px at var(--mx,50%) var(--my,50%),rgba(89,164,81,.38),transparent 70%),
+    radial-gradient(circle 560px at var(--mx,50%) var(--my,50%),rgba(40,57,99,.55),transparent 72%)
+}
+.section-dark.has-pointer::before{opacity:1}
+@media(hover:none),(prefers-reduced-motion:reduce){.section-dark::before{display:none}}
