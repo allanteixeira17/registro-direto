@@ -203,6 +203,8 @@
   var wrap=vs[0].parentNode,list=(vs[0].getAttribute('data-playlist')||'').split(',').filter(Boolean);
   var FADE=1.4,cur=0,idx=0,switching=false,dead=0;
   function load(v,k){v.src=list[k];v.load()}
+  var fl=wrap.querySelector('.hero-bg-flash');
+  function flash(){if(!fl)return;fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go')}
   function show(v){v.classList.add('on')}
   function hide(v){v.classList.remove('on')}
   function next(){
@@ -210,7 +212,7 @@
     var a=vs[cur],b=vs[1-cur];idx=(idx+1)%list.length;
     var go=function(){
       b.currentTime=0;var p=b.play();if(p&&p.catch)p.catch(function(){});
-      show(b);hide(a);cur=1-cur;
+      show(b);hide(a);cur=1-cur;flash();
       setTimeout(function(){a.pause();load(a,(idx+1)%list.length);switching=false},FADE*1000+100);
     };
     if(b.readyState>=3)go();else{b.addEventListener('canplay',go,{once:true})}

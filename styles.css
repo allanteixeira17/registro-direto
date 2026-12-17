@@ -2311,3 +2311,6 @@ h1,h2,h3,h4{color:#fff}
   .hero-bg-video{top:0;bottom:auto;height:56%;object-position:center center;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
   .hero-bg-shade{background:linear-gradient(180deg,rgba(3,7,13,.2) 0%,rgba(3,7,13,.1) 30%,rgba(3,7,13,.85) 52%,rgba(3,7,13,.97) 100%)}
 }
+.hero-bg-flash{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 70% 45%,rgba(214,244,222,.9),rgba(140,206,134,.45) 55%,transparent 100%);mix-blend-mode:screen}
+.hero-bg-flash.go{animation:hero-flash 1.4s ease-in-out}
+@keyframes hero-flash{0%{opacity:0}35%{opacity:.2}100%{opacity:0}}
