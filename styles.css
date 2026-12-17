@@ -2314,3 +2314,6 @@ h1,h2,h3,h4{color:#fff}
 .hero-bg-flash{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 70% 45%,rgba(214,244,222,.9),rgba(140,206,134,.45) 55%,transparent 100%);mix-blend-mode:screen}
 .hero-bg-flash.go{animation:hero-flash 1.4s ease-in-out}
 @keyframes hero-flash{0%{opacity:0}35%{opacity:.2}100%{opacity:0}}
+.hero-bg-flash{background:#fff;mix-blend-mode:normal}
+.hero-bg-flash.go{animation:hero-flash 1.1s ease-out}
+@keyframes hero-flash{0%{opacity:0}22%{opacity:.5}100%{opacity:0}}
