@@ -2314,3 +2314,19 @@ h1,h2,h3,h4{color:#fff}
 .hero-bg-flash{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 70% 45%,rgba(214,244,222,.9),rgba(140,206,134,.45) 55%,transparent 100%);mix-blend-mode:screen}
 .hero-bg-flash.go{animation:hero-flash 1.4s ease-in-out}
 @keyframes hero-flash{0%{opacity:0}35%{opacity:.2}100%{opacity:0}}
+
+/* ===== Sócios: duas fotos lado a lado ===== */
+.about-layout{grid-template-columns:1.05fr .95fr;gap:6%}
+.about-visual.partners{max-width:560px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:40px}
+.partner{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#0b1626;box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.partner-b{transform:translateY(40px)}
+.partner img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;filter:saturate(.92) contrast(1.02)}
+.partner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 52%,rgba(3,7,13,.88) 100%),linear-gradient(135deg,rgba(89,164,81,.16),transparent 45%)}
+.partner figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:grid;gap:2px}
+.partner figcaption small{font-size:10px;letter-spacing:.16em;color:#8fce86}
+.partner figcaption strong{font-family:var(--font-display);font-weight:400;font-size:20px;color:#fff}
+.partners .about-stamp{left:50%;right:auto;bottom:-6px;transform:translateX(-50%);z-index:2}
+@media(max-width:860px){.about-layout{grid-template-columns:1fr;gap:56px}.about-visual.partners{max-width:460px;margin:0 auto}}
+@media(max-width:420px){.about-visual.partners{gap:10px}.partner figcaption strong{font-size:16px}.partner figcaption small{font-size:8.5px}}
+.partners .about-stamp{top:-30px;bottom:auto;width:88px;height:88px}
+@media(max-width:860px){.partners .about-stamp{top:-34px}}
