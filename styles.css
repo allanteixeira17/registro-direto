@@ -2271,3 +2271,5 @@ h1,h2,h3,h4{color:#fff}
   linear-gradient(180deg,rgba(3,7,13,.4),rgba(3,7,13,.15) 40%,rgba(3,7,13,.85) 100%)}
 .hero-grid{z-index:0}
 @media(max-width:760px){.hero-bg-shade{background:linear-gradient(180deg,rgba(3,7,13,.8),rgba(3,7,13,.7) 60%,rgba(3,7,13,.92))}}
+.hero-bg-video{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease-in-out}
+.hero-bg-video.on{opacity:1}

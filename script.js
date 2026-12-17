@@ -196,18 +196,34 @@
   }));
 })();
 
-/* Vídeo de fundo do hero: toca os clipes em sequência; se não houver arquivo, mantém o degradê */
+/* Vídeo de fundo do hero: 3 clipes com transição suave (crossfade) de um para o outro */
 (function(){
-  var v=document.querySelector('.hero-bg-video');
-  if(!v||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var list=(v.getAttribute('data-playlist')||'').split(',').filter(Boolean),i=0,fails=0;
-  function play(){
-    if(fails>=list.length)return;
-    v.src=list[i];v.load();
-    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  var vs=document.querySelectorAll('.hero-bg-video');
+  if(vs.length<2||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var wrap=vs[0].parentNode,list=(vs[0].getAttribute('data-playlist')||'').split(',').filter(Boolean);
+  var FADE=1.4,cur=0,idx=0,switching=false,dead=0;
+  function load(v,k){v.src=list[k];v.load()}
+  function show(v){v.classList.add('on')}
+  function hide(v){v.classList.remove('on')}
+  function next(){
+    if(switching)return;switching=true;
+    var a=vs[cur],b=vs[1-cur];idx=(idx+1)%list.length;
+    var go=function(){
+      b.currentTime=0;var p=b.play();if(p&&p.catch)p.catch(function(){});
+      show(b);hide(a);cur=1-cur;
+      setTimeout(function(){a.pause();load(a,(idx+1)%list.length);switching=false},FADE*1000+100);
+    };
+    if(b.readyState>=3)go();else{b.addEventListener('canplay',go,{once:true})}
   }
-  v.addEventListener('playing',function(){v.parentNode.classList.add('is-playing');fails=0});
-  v.addEventListener('ended',function(){i=(i+1)%list.length;play()});
-  v.addEventListener('error',function(){fails++;i=(i+1)%list.length;if(fails>=list.length){v.parentNode.classList.remove('is-playing');return}play()});
-  play();
+  vs.forEach(function(v){
+    v.addEventListener('timeupdate',function(){
+      if(v===vs[cur]&&v.duration&&v.duration-v.currentTime<=FADE+.1)next();
+    });
+    v.addEventListener('ended',function(){if(v===vs[cur])next()});
+    v.addEventListener('error',function(){dead++;if(dead>=list.length*2){wrap.classList.remove('is-playing')}});
+  });
+  vs[0].addEventListener('playing',function(){wrap.classList.add('is-playing')},{once:true});
+  load(vs[0],0);load(vs[1],1%list.length);
+  show(vs[0]);
+  var p=vs[0].play();if(p&&p.catch)p.catch(function(){});
 })();
