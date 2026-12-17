@@ -2218,3 +2218,22 @@ h1,h2,h3,h4{color:#fff}
 .article-callout strong{color:#fff}
 .article-callout p{color:#d3deea!important}
 
+
+/* ===== Parágrafos maiores e mais legíveis ===== */
+.hero-lead,.hero-lead+*{font-size:20px;line-height:1.6}
+.section-heading>p,.about-copy>p:not(.eyebrow):not(.about-slogan),.proof-layout>div:first-child>p:last-child,.faq-intro>p:not(.eyebrow),.contact-copy>p:not(.eyebrow),.quick-layout>div>p:last-child,.inner-hero p:last-child{font-size:17px;line-height:1.75}
+.service-card p,.protection-card p,.process-step p,.faq-answer p,.faq-answer,.footer-brand p,.article-meta>span,.proof-placeholder p{font-size:15.5px;line-height:1.75}
+.faq-item summary{font-size:17px}
+.article-body p,.article-body li{font-size:17px;line-height:1.85}
+.article-callout p,.article-note p,.article-disclaimer{font-size:15px}
+.hero-note,.process-disclaimer,.form-message,.consent,.contact-form label:not(.consent),.footer-column a,.footer-column span,.cookie-banner p,.contact-data a,.contact-pending{font-size:14px}
+.contact-form input,.contact-form textarea{font-size:15px}
+.footer-bottom{font-size:12.5px}
+@media(max-width:760px){
+  .hero-lead,.hero-lead+*{font-size:17px}
+  .section-heading>p,.about-copy>p:not(.eyebrow):not(.about-slogan),.proof-layout>div:first-child>p:last-child,.faq-intro>p:not(.eyebrow),.contact-copy>p:not(.eyebrow),.quick-layout>div>p:last-child,.inner-hero p:last-child{font-size:16px}
+  .service-card p,.protection-card p,.process-step p,.faq-answer p,.faq-answer{font-size:15px}
+  .article-body p,.article-body li{font-size:16px}
+  .contact-form input,.contact-form textarea{font-size:16px}
+}
+.service-card p,.protection-card p{color:#b7c4d6}
