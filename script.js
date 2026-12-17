@@ -195,3 +195,19 @@
     });
   }));
 })();
+
+/* Vídeo de fundo do hero: toca os clipes em sequência; se não houver arquivo, mantém o degradê */
+(function(){
+  var v=document.querySelector('.hero-bg-video');
+  if(!v||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var list=(v.getAttribute('data-playlist')||'').split(',').filter(Boolean),i=0,fails=0;
+  function play(){
+    if(fails>=list.length)return;
+    v.src=list[i];v.load();
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }
+  v.addEventListener('playing',function(){v.parentNode.classList.add('is-playing');fails=0});
+  v.addEventListener('ended',function(){i=(i+1)%list.length;play()});
+  v.addEventListener('error',function(){fails++;i=(i+1)%list.length;if(fails>=list.length){v.parentNode.classList.remove('is-playing');return}play()});
+  play();
+})();
