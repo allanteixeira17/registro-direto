@@ -196,21 +196,43 @@
   }));
 })();
 
-/* Brilho que acompanha o mouse em todo o fundo do site (cores da marca) */
+/* Rastro de luz do mouse no fundo (verde e azul da marca): suave e apaga com o tempo */
 (function(){
   var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   var calm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(!fine||calm)return;
-  var root=document.documentElement,tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf=null;
-  function loop(){
-    x+=(tx-x)*.1;y+=(ty-y)*.1;
-    root.style.setProperty('--mx',x.toFixed(1)+'px');
-    root.style.setProperty('--my',y.toFixed(1)+'px');
-    raf=(Math.abs(tx-x)>.3||Math.abs(ty-y)>.3)?requestAnimationFrame(loop):null;
+  var cv=document.createElement('canvas');
+  cv.className='trail-canvas';cv.setAttribute('aria-hidden','true');
+  document.body.appendChild(cv);
+  var ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),W=0,H=0;
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  var last=null,raf=null,idle=0;
+  function dot(x,y,r,a,rgb){
+    var g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(1,'rgba('+rgb+',0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();
+  }
+  function frame(){
+    ctx.globalCompositeOperation='destination-out';
+    ctx.fillStyle='rgba(0,0,0,.045)';ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    idle++;
+    if(idle<260)raf=requestAnimationFrame(frame);else{raf=null;ctx.clearRect(0,0,W,H)}
   }
   addEventListener('pointermove',function(e){
-    tx=e.clientX;ty=e.clientY;root.classList.add('has-pointer');
-    if(!raf)raf=requestAnimationFrame(loop);
+    var x=e.clientX,y=e.clientY;
+    if(last){
+      var dx=x-last.x,dy=y-last.y,d=Math.sqrt(dx*dx+dy*dy),n=Math.max(1,Math.ceil(d/10));
+      for(var k=1;k<=n;k++){
+        var px=last.x+dx*k/n,py=last.y+dy*k/n;
+        ctx.globalCompositeOperation='lighter';
+        dot(px,py,46,.10,'89,164,81');
+        dot(px,py,22,.07,'120,190,255');
+      }
+    }
+    last={x:x,y:y};idle=0;
+    if(!raf)raf=requestAnimationFrame(frame);
   },{passive:true});
-  document.addEventListener('pointerleave',function(){root.classList.remove('has-pointer')});
+  document.addEventListener('pointerleave',function(){last=null});
 })();

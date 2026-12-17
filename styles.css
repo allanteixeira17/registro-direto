@@ -2191,8 +2191,6 @@ body{background:transparent;color:var(--ink)}
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(circle 360px at var(--mx,70%) var(--my,30%),rgba(89,164,81,.36),transparent 70%),
-    radial-gradient(circle 620px at var(--mx,70%) var(--my,30%),rgba(40,57,99,.6),transparent 72%),
     radial-gradient(ellipse 60% 50% at 85% 20%,rgba(31,163,140,.34),transparent 75%),
     radial-gradient(ellipse 70% 45% at 10% 100%,rgba(89,164,81,.2),transparent 70%),
     #03070d
@@ -2219,3 +2217,5 @@ h1,h2,h3,h4{color:#fff}
 .article-callout{background:rgba(89,164,81,.14)!important;border-color:rgba(89,164,81,.5)}
 .article-callout strong{color:#fff}
 .article-callout p{color:#d3deea!important}
+
+.trail-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
