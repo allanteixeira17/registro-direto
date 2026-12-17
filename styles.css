@@ -2184,14 +2184,38 @@ color:#fff
     radial-gradient(ellipse 90% 30% at 40% 108%,var(--glow-soft) 0%,transparent 70%)}
 }
 
-/* ===== Efeito de mouse no fundo (verde e azul da marca) ===== */
-.section-dark{position:relative;isolation:isolate}
-.section-dark::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  opacity:0;transition:opacity .5s ease;
+/* ===== Fundo escuro em todo o site + brilho do mouse (verde e azul da marca) ===== */
+:root{--ink:#eaf1f7;--muted:#a3b3c6;--line:rgba(255,255,255,.13);--paper:#03070d}
+html{background:#03070d}
+body{background:transparent;color:var(--ink)}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(circle 340px at var(--mx,50%) var(--my,50%),rgba(89,164,81,.38),transparent 70%),
-    radial-gradient(circle 560px at var(--mx,50%) var(--my,50%),rgba(40,57,99,.55),transparent 72%)
+    radial-gradient(circle 360px at var(--mx,70%) var(--my,30%),rgba(89,164,81,.36),transparent 70%),
+    radial-gradient(circle 620px at var(--mx,70%) var(--my,30%),rgba(40,57,99,.6),transparent 72%),
+    radial-gradient(ellipse 60% 50% at 85% 20%,rgba(31,163,140,.34),transparent 75%),
+    radial-gradient(ellipse 70% 45% at 10% 100%,rgba(89,164,81,.2),transparent 70%),
+    #03070d
 }
-.section-dark.has-pointer::before{opacity:1}
-@media(hover:none),(prefers-reduced-motion:reduce){.section-dark::before{display:none}}
+.section-dark,.hero.section-dark,.section-light,.section-paper{background:transparent;background-image:none}
+.section-light,.section-paper{color:var(--ink)}
+.site-header{background:rgba(3,7,13,.72)}
+.input-action input,.form-grid input,.form-grid textarea,.service-card:hover,.proof-placeholder,.contact-form,.article-body,.quick-form input{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.16)}
+.service-card:hover{background:rgba(255,255,255,.09)}
+input::placeholder,textarea::placeholder{color:#8a9bb0}
+.protection-card,.service-card,.faq-item{background:transparent}
+.protection-card-dark{background:rgba(89,164,81,.14)}
+h1,h2,h3,h4{color:#fff}
+@media(max-width:760px){body::before{background:
+  radial-gradient(ellipse 90% 40% at 70% 15%,rgba(31,163,140,.4),transparent 75%),
+  radial-gradient(ellipse 90% 35% at 30% 100%,rgba(89,164,81,.25),transparent 70%),#03070d}}
+.article-body p,.article-body li,.article-body td{color:#c9d5e3}
+.article-body a:not(.button){color:#8fce86}
+.article-body{background:rgba(255,255,255,.04)}
+.button-outline-dark{color:#fff;border-color:rgba(255,255,255,.4)}
+.button-outline-dark:hover{background:rgba(255,255,255,.1)}
+.site-footer{background:rgba(3,7,13,.6);border-top:1px solid var(--line)}
+.about-copy p,.faq-answer p,.section-heading>p{color:#b7c4d6}
+.article-callout{background:rgba(89,164,81,.14)!important;border-color:rgba(89,164,81,.5)}
+.article-callout strong{color:#fff}
+.article-callout p{color:#d3deea!important}
