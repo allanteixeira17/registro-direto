@@ -2158,3 +2158,28 @@ color:#fff
   .floating-whatsapp{padding:12px}
 }
 @media(prefers-reduced-motion:reduce){.document-card,.orbit,.visual-tag,.emblem-ring,.emblem-check,.doc-lines i{animation:none!important}}
+
+/* ===== Fundo em degradê (preto com brilho esverdeado) ===== */
+:root{--glow:rgba(31,163,140,.62);--glow-soft:rgba(89,164,81,.28);--black:#03070d}
+.section-dark{
+  background-color:var(--black);
+  background-image:
+    radial-gradient(ellipse 55% 60% at 82% 38%,var(--glow) 0%,rgba(20,110,110,.28) 45%,transparent 75%),
+    radial-gradient(ellipse 70% 45% at 30% 105%,var(--glow-soft) 0%,transparent 70%);
+  background-repeat:no-repeat
+}
+.hero.section-dark{
+  background-image:
+    radial-gradient(ellipse 50% 70% at 85% 40%,var(--glow) 0%,rgba(20,110,110,.30) 48%,transparent 78%),
+    radial-gradient(ellipse 80% 40% at 50% 112%,var(--glow) 0%,transparent 70%)
+}
+.site-header{background:rgba(3,7,13,.88);backdrop-filter:blur(10px)}
+.section-light{background:linear-gradient(180deg,#f0f0f7 0%,#e8eef2 100%)}
+.section-paper{background:linear-gradient(180deg,#fff 0%,#f0f0f7 100%)}
+.document-card{background:linear-gradient(145deg,#1d4f5a,#0b1f2c);border-color:rgba(120,220,200,.35)}
+.visual-tag{background:#08141f}
+@media(max-width:760px){
+  .section-dark,.hero.section-dark{background-image:
+    radial-gradient(ellipse 90% 45% at 70% 70%,var(--glow) 0%,transparent 75%),
+    radial-gradient(ellipse 90% 30% at 40% 108%,var(--glow-soft) 0%,transparent 70%)}
+}
