@@ -2348,3 +2348,16 @@ h1,h2,h3,h4{color:#fff}
 .accent-word::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.07em;border-radius:2px;background:linear-gradient(90deg,#59a451,rgba(89,164,81,0))}
 .about-copy p .accent-word{font-family:var(--font-display);font-size:1.12em;font-style:italic}
 .about-copy p .accent-word{font-size:1em;line-height:inherit;font-weight:600}
+
+/* ===== Ícone do documento flutuando ao fundo, nas laterais ===== */
+#servicos,#faq{position:relative;overflow:hidden}
+#servicos>.container,#faq>.container{position:relative;z-index:1}
+.side-float{position:absolute;z-index:0;width:430px;height:400px;display:grid;place-items:center;pointer-events:none;opacity:.42;filter:saturate(.9)}
+.side-float-r{right:-190px;top:9%}
+.side-float-l{left:-200px;top:14%;transform:scale(.9)}
+.side-float .orbit{position:absolute}
+.side-float .document-card{position:relative}
+.side-float .visual-grid{right:0;bottom:0}
+@media(max-width:1200px){.side-float{opacity:.28}}
+@media(max-width:760px){.side-float{display:none}}
+.side-float-l{left:-260px}.side-float-r{right:-215px}
