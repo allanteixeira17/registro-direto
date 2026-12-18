@@ -2385,3 +2385,5 @@ h1,h2,h3,h4{color:#fff}
 .testi figcaption small{font-size:12px;letter-spacing:.08em;color:#8fce86}
 @media(max-width:1000px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.testi-grid{gap:12px}.testi figcaption strong{font-size:18px}}
+.contact-section:before{top:110px;left:-190px}
+@media(max-width:760px){.contact-section:before{top:60px;left:-260px;width:420px;height:420px}}
