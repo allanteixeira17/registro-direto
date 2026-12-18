@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   document.documentElement.classList.add('js-ready');
-  const WHATSAPP_NUMBER = '5584994541063'; /* +55 84 99454-1063 */
+  const WHATSAPP_NUMBER = '5584996162323'; /* +55 84 99616-2323 */
   const DEFAULT_MESSAGE = 'Olá! Gostaria de verificar a disponibilidade da minha marca no INPI.';
   const FIELD_LABELS = {
     nome: 'Nome',
