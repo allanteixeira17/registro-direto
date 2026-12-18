@@ -2340,3 +2340,7 @@ h1,h2,h3,h4{color:#fff}
 .about-copy h2{font-size:clamp(32px,3.4vw,44px)}
 @media(max-width:1000px){.about-layout{grid-template-columns:1fr;gap:70px}.about-visual.partners{max-width:560px;margin:0 auto}}
 @media(max-width:760px){.partner-b{transform:translateY(30px)}.about-visual.partners{padding-bottom:36px;gap:12px}.partner figcaption strong{font-size:18px}}
+.partner img{filter:grayscale(1) contrast(1.05);transition:filter .5s ease,transform .6s ease}
+.partner:hover img,.partner:focus-within img{filter:grayscale(0) saturate(1);transform:scale(1.04)}
+.partner::after{transition:opacity .5s ease}
+.partner:hover::after{opacity:.7}
