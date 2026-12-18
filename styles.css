@@ -2344,3 +2344,7 @@ h1,h2,h3,h4{color:#fff}
 .partner:hover img,.partner:focus-within img{filter:grayscale(0) saturate(1);transform:scale(1.04)}
 .partner::after{transition:opacity .5s ease}
 .partner:hover::after{opacity:.7}
+.accent-word{color:#74bd6b;font-style:italic;position:relative;white-space:nowrap}
+.accent-word::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.07em;border-radius:2px;background:linear-gradient(90deg,#59a451,rgba(89,164,81,0))}
+.about-copy p .accent-word{font-family:var(--font-display);font-size:1.12em;font-style:italic}
+.about-copy p .accent-word{font-size:1em;line-height:inherit;font-weight:600}
