@@ -2330,3 +2330,13 @@ h1,h2,h3,h4{color:#fff}
 @media(max-width:420px){.about-visual.partners{gap:10px}.partner figcaption strong{font-size:16px}.partner figcaption small{font-size:8.5px}}
 .partners .about-stamp{top:-30px;bottom:auto;width:88px;height:88px}
 @media(max-width:860px){.partners .about-stamp{top:-34px}}
+
+/* fotos dos sócios maiores */
+.about-layout{grid-template-columns:1.22fr .78fr;gap:5%}
+.about-visual.partners{max-width:680px;gap:20px;padding-bottom:52px}
+.partner-b{transform:translateY(52px)}
+.partner figcaption strong{font-size:24px}
+.partner figcaption small{font-size:11px}
+.about-copy h2{font-size:clamp(32px,3.4vw,44px)}
+@media(max-width:1000px){.about-layout{grid-template-columns:1fr;gap:70px}.about-visual.partners{max-width:560px;margin:0 auto}}
+@media(max-width:760px){.partner-b{transform:translateY(30px)}.about-visual.partners{padding-bottom:36px;gap:12px}.partner figcaption strong{font-size:18px}}
