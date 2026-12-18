@@ -2246,8 +2246,8 @@ h1,h2,h3,h4{color:#fff}
 .brands-marquee:hover .brands-track{animation-play-state:paused}
 .brand-tile{flex:none;width:230px;height:112px;display:grid;place-items:center;padding:18px 24px;border:1px solid rgba(255,255,255,.14);border-radius:10px}
 .brand-tile img{max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain}
-.brand-dark{background:rgba(255,255,255,.05)}
-.brand-light{background:#f2f4f8}
+.brand-tile-dark{background:rgba(255,255,255,.05)}
+.brand-tile-light{background:#f2f4f8}
 @keyframes brands-right{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 @media(max-width:760px){.brands-section{padding:40px 0 46px}.brand-tile{width:170px;height:92px;padding:14px 18px}.brand-tile img{max-height:50px}.brands-track{animation-duration:30s}}
 @media(prefers-reduced-motion:reduce){.brands-marquee{width:auto;flex-wrap:wrap;justify-content:center;-webkit-mask-image:none;mask-image:none}.brands-track{animation:none;flex-wrap:wrap;justify-content:center}.brands-track[aria-hidden="true"]{display:none}}
@@ -2387,3 +2387,5 @@ h1,h2,h3,h4{color:#fff}
 @media(max-width:480px){.testi-grid{gap:12px}.testi figcaption strong{font-size:18px}}
 .contact-section:before{top:110px;left:-190px}
 @media(max-width:760px){.contact-section:before{top:60px;left:-260px;width:420px;height:420px}}
+.footer-column a,.footer-bottom a{display:inline-flex;align-items:center;gap:6px;width:fit-content}
+.footer-column{justify-items:start}
