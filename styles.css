@@ -2369,3 +2369,9 @@ h1,h2,h3,h4{color:#fff}
 .side-float-l{left:max(-30px,calc((100vw - 1180px)/2 - 120px));top:47%;opacity:.7;transform:scale(.9)}
 @media(max-width:1200px){.side-float-l{left:-60px;opacity:.4}}
 .side-float-l{top:58%}
+
+/* ícone flutuante fixo atrás do conteúdo, na lateral direita (todo o site) */
+.side-float-fixed{position:fixed;z-index:-1;left:auto;top:50%;right:-175px;margin-top:-200px;opacity:.5;transform:scale(.9);filter:saturate(.9)}
+@media(max-width:1500px){.side-float-fixed{right:-210px;opacity:.4}}
+@media(max-width:1200px){.side-float-fixed{display:none}}
+.side-float-fixed{opacity:.62}
