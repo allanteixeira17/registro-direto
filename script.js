@@ -229,3 +229,9 @@
   show(vs[0]);
   var p=vs[0].play();if(p&&p.catch)p.catch(function(){});
 })();
+
+/* Depoimentos: toca um vídeo por vez */
+(function(){
+  var vs=document.querySelectorAll('.testi video');
+  vs.forEach(function(v){v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})});
+})();

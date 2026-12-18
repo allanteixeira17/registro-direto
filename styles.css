@@ -2375,3 +2375,13 @@ h1,h2,h3,h4{color:#fff}
 @media(max-width:1500px){.side-float-fixed{right:-210px;opacity:.4}}
 @media(max-width:1200px){.side-float-fixed{display:none}}
 .side-float-fixed{opacity:.62}
+
+/* ===== Depoimentos em vídeo ===== */
+.testi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.testi{margin:0;display:grid;gap:12px}
+.testi video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:12px;border:1px solid rgba(255,255,255,.16);box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.testi figcaption{display:grid;gap:2px}
+.testi figcaption strong{font-family:var(--font-display);font-weight:400;font-size:22px;color:#fff}
+.testi figcaption small{font-size:12px;letter-spacing:.08em;color:#8fce86}
+@media(max-width:1000px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.testi-grid{gap:12px}.testi figcaption strong{font-size:18px}}
