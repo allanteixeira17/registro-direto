@@ -2361,3 +2361,11 @@ h1,h2,h3,h4{color:#fff}
 @media(max-width:1200px){.side-float{opacity:.28}}
 @media(max-width:760px){.side-float{display:none}}
 .side-float-l{left:-260px}.side-float-r{right:-215px}
+.side-float{opacity:.6;transform:scale(.85)}
+.side-float-r{right:-70px;top:4%}
+.side-float-l{left:-80px;top:10%;transform:scale(.85)}
+@media(max-width:1200px){.side-float{opacity:.35}}
+@media(max-width:1000px){.side-float{display:none}}
+.side-float-l{left:max(-30px,calc((100vw - 1180px)/2 - 120px));top:47%;opacity:.7;transform:scale(.9)}
+@media(max-width:1200px){.side-float-l{left:-60px;opacity:.4}}
+.side-float-l{top:58%}
